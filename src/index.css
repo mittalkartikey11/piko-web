@@ -1,0 +1,102 @@
+@import '@fontsource/dm-sans';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme="light"] {
+  --bg: #F5F7FA;
+  --card: #FFFFFF;
+  --elevated: #F8FAFC;
+  --border: #E8ECF1;
+  --accent: #FF8C42;
+  --accent-hover: #E87D3A;
+  --blue: #3B82F6;
+  --purple: #8B7FD9;
+  --navy: #0F172A;
+  --success: #10B981;
+  --danger: #EF4444;
+  --warning: #F59E0B;
+  --primary: #0F172A;
+  --secondary: #64748B;
+  --muted: #94A3B8;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.06), 0 2px 4px -1px rgba(0,0,0,0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.04);
+  --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.08), 0 10px 10px -5px rgba(0,0,0,0.04);
+  --gradient-orange: linear-gradient(135deg, #FF8C42, #FF6F3C);
+  --gradient-navy: linear-gradient(135deg, #0F172A, #1E293B);
+}
+
+[data-theme="dark"] {
+  --bg: #0B0D14;
+  --card: #13161E;
+  --elevated: #191D27;
+  --border: #1E2230;
+  --accent: #FF8C42;
+  --accent-hover: #FF9E5E;
+  --blue: #60A5FA;
+  --purple: #A78BFA;
+  --navy: #F1F5F9;
+  --success: #34D399;
+  --danger: #F87171;
+  --warning: #FBBF24;
+  --primary: #F1F5F9;
+  --secondary: #94A3B8;
+  --muted: #64748B;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
+  --shadow: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.3);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.4);
+  --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.4);
+}
+
+@layer base {
+  html { font-family: 'DM Sans', system-ui, sans-serif; }
+  body { background: var(--bg); color: var(--primary); @apply antialiased; }
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--border) 25%, var(--elevated) 50%, var(--border) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+@layer components {
+  .text-primary { color: var(--primary); }
+  .text-secondary { color: var(--secondary); }
+  .text-muted { color: var(--muted); }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(100,116,139,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(100,116,139,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  [data-theme="dark"] .bg-grid {
+    background-image:
+      linear-gradient(rgba(148,163,184,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148,163,184,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .card {
+    @apply bg-card border border-border rounded-xl shadow-sm;
+  }
+  .card-hover {
+    @apply card transition-all duration-200;
+  }
+  .card-hover:hover {
+    @apply shadow-md;
+    border-color: var(--accent);
+  }
+}
